@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics &amp; Chemistry MCQ Exam Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand" id="brand-home" title="হোম পেজে ফিরে যান">
+        <div class="brand-icon" aria-hidden="true">⚛</div>
+        <div>
+          <h1 class="brand-title">MCQ Exam Portal</h1>
+          <p class="brand-subtitle">পদার্থবিজ্ঞান ও রসায়ন — অধ্যায়ভিত্তিক অনুশীলন</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="থিম পরিবর্তন করুন" title="ডার্ক বা লাইট মোডে যান">
+          <span id="theme-icon" class="theme-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="theme-label">ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 1. SETUP VIEW ==================== -->
+    <section id="setup-view" class="view active">
+      <div class="hero-card">
+        <div>
+          <h2>পরীক্ষার সেটআপ করুন</h2>
+          <p>
+            বিষয় ও অধ্যায় বেছে নিয়ে নিজের মতো মডেল টেস্ট দিন। নির্ধারিত সময়ে অনুশীলন,
+            তাৎক্ষণিক ফলাফল ও ভুল উত্তরের বিস্তারিত রিভিউয়ের মাধ্যমে প্রস্তুতি আরও শাণিত করুন।
+          </p>
+        </div>
+        <div class="bank-summary" id="bank-summary">
+          <div class="summary-pill">
+            <span class="num" id="total-bank-count">0</span>
+            <span class="lbl">মোট প্রশ্ন</span>
+          </div>
+          <div class="summary-pill">
+            <span class="num" id="total-chapter-count">0</span>
+            <span class="lbl">অধ্যায়</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Subject & Chapter Selection -->
+        <div class="card">
+          <div class="card-head">
+            <h3>১. বিষয় নির্বাচন করুন</h3>
+          </div>
+          <div class="subject-grid" id="subject-options">
+            <button type="button" class="choice-card" data-subject="all">
+              <span class="choice-title">Combined (সব বিষয়)</span>
+              <span class="choice-meta">Physics + Chemistry</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="physics">
+              <span class="choice-title">Physics (সব পত্র)</span>
+              <span class="choice-meta">১ম ও ২য় পত্র</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="chemistry">
+              <span class="choice-title">Chemistry (সব পত্র)</span>
+              <span class="choice-meta">১ম ও ২য় পত্র</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="physics1">
+              <span class="choice-title">Physics 1st Paper</span>
+              <span class="choice-meta">পদার্থবিজ্ঞান ১ম পত্র</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="physics2">
+              <span class="choice-title">Physics 2nd Paper</span>
+              <span class="choice-meta">পদার্থবিজ্ঞান ২য় পত্র</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="chemistry1">
+              <span class="choice-title">Chemistry 1st Paper</span>
+              <span class="choice-meta">রসায়ন ১ম পত্র</span>
+            </button>
+            <button type="button" class="choice-card" data-subject="chemistry2">
+              <span class="choice-title">Chemistry 2nd Paper</span>
+              <span class="choice-meta">রসায়ন ২য় পত্র</span>
+            </button>
+          </div>
+
+          <div class="divider-space"></div>
+
+          <div class="card-head row-between">
+            <h3>২. অধ্যায় নির্বাচন করুন</h3>
+            <div class="inline-actions">
+              <button type="button" id="select-all-chapters" class="link-btn">সবগুলো নির্বাচন</button>
+              <button type="button" id="clear-all-chapters" class="link-btn muted">মুছে ফেলুন</button>
+            </div>
+          </div>
+
+          <div id="chapter-list" class="chapter-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Exam Options -->
+        <aside class="card sticky-panel">
+          <div class="card-head">
+            <h3>৩. পরীক্ষার নিয়মাবলি</h3>
+          </div>
+
+          <div class="form-group">
+            <label for="question-limit">প্রশ্নের সংখ্যা</label>
+            <select id="question-limit" class="select-input">
+              <option value="all">নির্বাচিত সব প্রশ্ন</option>
+              <option value="10">10 টি প্রশ্ন</option>
+              <option value="20" selected>20 টি প্রশ্ন</option>
+              <option value="30">30 টি প্রশ্ন</option>
+              <option value="50">50 টি প্রশ্ন</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="timer-minutes">সময়সীমা (টাইমার)</label>
+            <select id="timer-minutes" class="select-input">
+              <option value="0">সময় ছাড়া (Practice Mode)</option>
+              <option value="10">10 মিনিট</option>
+              <option value="15">15 মিনিট</option>
+              <option value="20" selected>20 মিনিট</option>
+              <option value="30">30 মিনিট</option>
+              <option value="45">45 মিনিট</option>
+              <option value="60">60 মিনিট</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <label for="shuffle-toggle">প্রশ্নগুলো এলোমেলো (Shuffle) করুন</label>
+            <input type="checkbox" id="shuffle-toggle" checked />
+          </div>
+
+          <div class="rule-box">
+            <div class="rule-item"><span>সঠিক উত্তর</span><strong class="text-success">+1.00</strong></div>
+            <div class="rule-item"><span>ভুল উত্তর</span><strong class="text-danger">−0.25</strong></div>
+            <div class="rule-item"><span>উত্তর না দিলে</span><strong>0.00</strong></div>
+            <div class="rule-item highlight"><span>পাওয়া যাবে</span><strong id="available-count">0 টি প্রশ্ন</strong></div>
+          </div>
+
+          <button id="start-exam-btn" class="btn btn-primary btn-lg btn-block" type="button">
+            পরীক্ষা শুরু করুন →
+          </button>
+          <p id="setup-error" class="error-text" role="alert"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXAM VIEW ==================== -->
+    <section id="exam-view" class="view">
+      <div class="exam-toolbar">
+        <div class="toolbar-info">
+          <div class="exam-title-line">
+            <span id="exam-mode-badge" class="tag tag-primary">Combined Exam</span>
+            <span id="exam-progress-text" class="progress-text">উত্তর দেওয়া হয়েছে: 0 / 20</span>
+          </div>
+          <div class="progress-bar-track">
+            <div id="exam-progress-bar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-controls">
+          <div id="timer-box" class="timer-box">
+            <span class="timer-icon">⏱</span>
+            <span id="timer-display">20:00</span>
+          </div>
+          <button id="submit-exam-btn" class="btn btn-success" type="button">সাবমিট করুন</button>
+          <button id="exit-exam-btn" class="btn btn-ghost" type="button">বাতিল</button>
+        </div>
+      </div>
+
+      <div id="questions-container" class="questions-container">
+        <!-- Questions rendered dynamically -->
+      </div>
+
+      <div class="bottom-submit-wrap">
+        <button id="submit-exam-btn-bottom" class="btn btn-success btn-lg" type="button">
+          পরীক্ষা শেষ ও ফলাফল দেখুন ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULT & REVIEW VIEW ==================== -->
+    <section id="result-view" class="view">
+      <div class="result-hero">
+        <div class="score-circle-wrap">
+          <div class="score-circle" id="score-circle">
+            <span class="score-value" id="final-score">0.00</span>
+            <span class="score-total" id="final-total">/ 0</span>
+          </div>
+        </div>
+        <div class="result-copy">
+          <span id="result-grade-badge" class="tag tag-primary">ফলাফল</span>
+          <h2 id="result-headline">আপনার পরীক্ষা সম্পন্ন হয়েছে!</h2>
+          <p id="result-subtext">নিচে সঠিক, ভুল ও বাদ দেওয়া প্রশ্নের বিস্তারিত বিশ্লেষণ দেওয়া হলো।</p>
+          <div class="result-actions">
+            <button id="retake-exam-btn" class="btn btn-primary" type="button">একই প্রশ্ন আবার দিন</button>
+            <button id="new-exam-btn" class="btn btn-outline" type="button">নতুন পরীক্ষা সেটআপ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">মোট প্রশ্ন</span>
+          <strong class="stat-value" id="stat-total">0</strong>
+        </div>
+        <div class="stat-card stat-success">
+          <span class="stat-label">সঠিক উত্তর (+1)</span>
+          <strong class="stat-value" id="stat-correct">0</strong>
+        </div>
+        <div class="stat-card stat-danger">
+          <span class="stat-label">ভুল উত্তর (−0.25)</span>
+          <strong class="stat-value" id="stat-wrong">0</strong>
+        </div>
+        <div class="stat-card stat-neutral">
+          <span class="stat-label">বাদ দেওয়া হয়েছে</span>
+          <strong class="stat-value" id="stat-skipped">0</strong>
+        </div>
+        <div class="stat-card stat-warning">
+          <span class="stat-label">নেগেটিভ কাটা</span>
+          <strong class="stat-value" id="stat-negative">−0.00</strong>
+        </div>
+        <div class="stat-card stat-accent">
+          <span class="stat-label">শতকরা স্কোর</span>
+          <strong class="stat-value" id="stat-percent">0%</strong>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h3>উত্তরপত্র রিভিউ</h3>
+        <div class="filter-pills" id="review-filters">
+          <button type="button" class="pill active" data-filter="all">সবগুলো (<span id="count-all">0</span>)</button>
+          <button type="button" class="pill pill-danger" data-filter="wrong">ভুল (<span id="count-wrong">0</span>)</button>
+          <button type="button" class="pill pill-success" data-filter="correct">সঠিক (<span id="count-correct">0</span>)</button>
+          <button type="button" class="pill pill-muted" data-filter="skipped">বাদ (<span id="count-skipped">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="review-container" class="questions-container">
+        <!-- Review cards rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">পরীক্ষা সাবমিট করবেন?</h3>
+      <p id="modal-summary">আপনি ২০টির মধ্যে ১৮টি প্রশ্নের উত্তর দিয়েছেন। ২টি প্রশ্ন বাদ রয়েছে।</p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-outline" type="button">ফিরে যান</button>
+        <button id="modal-confirm-btn" class="btn btn-success" type="button">হ্যাঁ, সাবমিট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Physics &amp; Chemistry HSC MCQ Exam Portal</p>
+      <p class="footer-credit">Developed by <a href="https://khalid67-ux.github.io/" target="_blank" rel="noopener noreferrer">Md. Khalid Hasan</a> | ICT Student, BUP</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
